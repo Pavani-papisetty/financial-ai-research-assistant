@@ -1,44 +1,92 @@
-# 📊 Financial AI Multi-Agent Research Assistant
+# Financial AI Research Assistant
 
-An AI-powered financial research application that combines multiple specialized AI agents with real-time financial data retrieval to generate structured company research reports.
+An AI-powered financial research application built with **Python, Agno, Groq, Streamlit, and Plotly**. It combines specialized AI agents, financial market data, and web search to generate structured company research reports through an interactive dashboard.
 
-Users can explore company fundamentals, historical stock prices, financial metrics, and AI-generated research through an interactive Streamlit dashboard.
+## Project Overview
 
-## 🚀 Features
+The Financial AI Research Assistant helps users explore company financial information and generate AI-assisted research reports from a company name or stock ticker.
 
-- **Multi-Agent AI Research:** Specialized financial and web-search agents collaborate to generate research reports.
-- **Financial Analysis:** Retrieve company information, stock prices, fundamentals, and analyst recommendations.
-- **Interactive Stock Charts:** Explore historical closing prices using Plotly.
-- **Financial Metrics Dashboard:** View current price, market capitalization, trailing P/E ratio, and 52-week range.
-- **Custom Research Questions:** Ask questions about companies and their financial performance.
-- **Web-Based Research:** Retrieve relevant financial news using DuckDuckGo search.
-- **Error Handling:** Handle invalid inputs, missing data, and API or search failures.
-- **Interactive Interface:** A user-friendly dashboard built with Streamlit.
+The application brings together two main capabilities:
 
-## 🛠️ Tech Stack
+- **Financial Dashboard:** Retrieves company information and historical stock prices, displays key financial metrics, and visualizes price trends.
+- **AI Research Assistant:** Coordinates specialized AI agents to analyze financial information and gather relevant web information to produce a structured research report.
 
-| Technology | Purpose |
+## Key Features
+
+### 1. Multi-Agent AI Research
+
+- Financial Agent retrieves company and stock information using Yahoo Finance.
+- Web Search Agent searches for relevant information and financial news using DuckDuckGo.
+- Team Coordinator combines the specialist agents and coordinates the research process.
+- Groq-powered language models generate the research response.
+
+### 2. Interactive Financial Dashboard
+
+- Company and stock ticker input.
+- Historical stock price visualization using Plotly.
+- Selectable historical periods, from one month to five years.
+- Key financial metrics:
+  - Current Stock Price
+  - Market Capitalization
+  - Trailing P/E Ratio
+  - 52-Week High and Low
+
+### 3. AI-Generated Research Reports
+
+- Enter a company and a custom research question.
+- Run coordinated research using the AI agent team.
+- View the generated report directly in Streamlit.
+- Receive financial and web-search information in one research workflow.
+
+### 4. Error Handling
+
+- Handles unavailable financial data.
+- Includes error handling for web searches.
+- Provides feedback when data or AI services are unavailable.
+
+## Technology Stack
+
+| Category | Technologies |
 |---|---|
-| Python | Core programming language |
-| Agno | Multi-agent orchestration |
-| Groq | LLM inference |
-| OpenAI GPT-OSS-20B | AI model used by the agents |
-| yfinance | Financial market data |
-| DuckDuckGo Search (DDGS) | Web and news search |
-| Streamlit | Web application interface |
-| Plotly | Interactive visualizations |
-| python-dotenv | Environment variable management |
+| Programming Language | Python |
+| AI Agent Framework | Agno |
+| LLM Provider | Groq |
+| LLM Model | openai/gpt-oss-20b |
+| Financial Data | yfinance |
+| Web Search | DuckDuckGo Search (DDGS) |
+| Frontend | Streamlit |
+| Data Visualization | Plotly |
+| Environment Management | python-dotenv |
+| Version Control | Git and GitHub |
 
-## 🏗️ Project Architecture
+## System Architecture
 
-The application uses a multi-agent architecture:
+The application consists of three AI agents working together.
 
-1. **Financial Agent:** Retrieves financial information and company fundamentals.
-2. **Web Search Agent:** Searches the web for relevant financial news and information.
-3. **Team Coordinator:** Coordinates the specialist agents and combines their findings into a structured research report.
-4. **Streamlit Application:** Provides the user interface, financial dashboard, stock chart, and research report.
+```mermaid
+flowchart TD
+    A[User] --> B[Streamlit Application]
+    B --> C[Financial Dashboard]
+    B --> D[AI Research Request]
 
-## 📁 Project Structure
+    C --> E[Yahoo Finance - yfinance]
+    E --> F[Financial Metrics and Plotly Chart]
+
+    D --> G[Agno Team Coordinator]
+    G --> H[Financial Agent]
+    G --> I[Web Search Agent]
+
+    H --> J[Yahoo Finance Tools]
+    I --> K[DuckDuckGo Search]
+
+    J --> L[Research Information]
+    K --> L
+    L --> M[Groq LLM]
+    M --> N[Structured AI Research Report]
+    N --> B
+```
+
+## Project Structure
 
 ```text
 financial-ai-research-assistant/
@@ -50,93 +98,122 @@ financial-ai-research-assistant/
 │
 ├── app.py
 ├── requirements.txt
-├── .env
+├── README.md
 ├── .gitignore
-└── README.md
+│
+└── Screenshot files
 ```
 
-## ⚙️ Installation and Setup
+### Agent Responsibilities
 
-### 1. Clone the repository
+| Agent | Responsibility |
+|---|---|
+| Financial Agent | Retrieves financial information using Yahoo Finance tools. |
+| Web Search Agent | Searches the web for relevant financial information and news. |
+| Team Coordinator | Coordinates the specialist agents and combines their research. |
+
+## Installation and Setup
+
+### Prerequisites
+
+- Python 3.10 or later
+- Git
+- Groq API key
+
+### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/financial-ai-research-assistant.git
+git clone https://github.com/Pavani-papisetty/financial-ai-research-assistant.git
+```
+
+```bash
 cd financial-ai-research-assistant
 ```
 
-### 2. Create a virtual environment
+### 2. Create a Virtual Environment
 
 ```bash
 python -m venv venv
 ```
 
-Activate it:
-
-**Windows PowerShell:**
+Activate it on Windows PowerShell:
 
 ```powershell
-venv\Scripts\Activate.ps1
+.\venv\Scripts\Activate.ps1
 ```
 
-### 3. Install dependencies
+### 3. Install Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 4. Configure API key
+### 4. Configure Environment Variables
 
-Create a `.env` file in the project root directory:
+Create a `.env` file in the project root directory.
+
+Add your Groq API key:
 
 ```env
-GROQ_API_KEY=your_groq_api_key
+GROQ_API_KEY=your_groq_api_key_here
 ```
 
-Replace the placeholder with your own Groq API key.
+Replace the placeholder with your own API key.
 
 **Important:** Never upload your `.env` file or expose your API key publicly.
 
-### 5. Run the application
+### 5. Run the Application
 
 ```bash
 streamlit run app.py
 ```
 
-The application will open in your browser, usually at:
+The application will open in your browser.
 
-`http://localhost:8501`
+## Application Workflow
 
-## 📊 Application Workflow
+1. Launch the Streamlit application.
+2. Enter a company name or stock ticker.
+3. Explore the financial dashboard and historical price chart.
+4. Enter a custom research question.
+5. Start the AI research process.
+6. The Agno team coordinates the financial and web search agents.
+7. Review the generated research report.
 
-1. Enter a company name or stock ticker.
-2. Select a historical period.
-3. Load financial metrics and the interactive stock-price chart.
-4. Enter a custom financial research question.
-5. Click **Analyze Company**.
-6. Let the AI agents collaborate and generate a structured research report.
+## Learning Outcomes
 
+Through this project, I gained practical experience in:
 
+- Building multi-agent AI applications.
+- Coordinating specialized agents using Agno.
+- Integrating Groq-hosted language models.
+- Retrieving financial information using Yahoo Finance.
+- Implementing web search tools for AI agents.
+- Developing interactive applications with Streamlit.
+- Creating financial visualizations using Plotly.
+- Managing API credentials and environment variables.
+- Handling external API errors and data availability issues.
+- Using Git and GitHub for version control.
 
-## 🎯 Learning Outcomes
+## Limitations
 
-Through this project, I explored:
+- Financial data availability depends on Yahoo Finance and may be delayed, incomplete, or unavailable.
+- Web search results depend on the availability and quality of external sources.
+- AI-generated reports may contain inaccurate or incomplete information.
+- Groq API usage is subject to model availability and account rate limits.
+- This is an educational research project, not a production financial advisory platform.
 
-- Building and coordinating multiple AI agents.
-- Integrating LLMs with external tools.
-- Retrieving financial information using Python.
-- Building interactive data visualizations.
-- Developing an AI-powered web application.
-- Handling API errors and external data retrieval failures.
+## Disclaimer
 
-## ⚠️ Disclaimer
+This application is developed for educational and informational purposes only. It does not provide personalized investment advice, guaranteed returns, or recommendations to buy or sell financial securities. Always verify financial information using reliable sources before making financial decisions.
 
-This application is developed for educational and informational purposes only. It does not provide personalized financial or investment advice. Financial data may be delayed, incomplete, or inaccurate. Always verify information independently before making financial decisions.
-
-## 👩‍💻 Author
+## Author
 
 **Pavani Papisetty**
 
-B.Tech – Computer Science and Engineering (Data Science)
+- GitHub: https://github.com/Pavani-papisetty
+- LinkedIn: https://linkedin.com/in/pavani-papisetty-ba90092bb
 
-[GitHub](https://github.com/Pavani-papisetty) | [LinkedIn](https://linkedin.com/in/pavani-papisetty-ba90092bb)
+---
 
+If you find this project interesting, feel free to explore the repository!
