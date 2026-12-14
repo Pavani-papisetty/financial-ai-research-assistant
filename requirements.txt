@@ -1,0 +1,7 @@
+agno
+groq
+yfinance
+ddgs
+streamlit
+plotly
+python-dotenv
